@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>Pick a look · Oddly</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root { --paper:#fff9ee; --cherry:#7a2230; --orange:#e8643a; }
+    * { box-sizing:border-box }
+    body {
+      color:var(--cherry); background:var(--paper); margin:0;
+      min-height:100svh; display:flex; flex-direction:column;
+      font:400 16px/1.45 'DM Sans', sans-serif;
+    }
+    body::before, body::after {
+      content:""; display:block; height:clamp(12px, 2.5vh, 24px);
+      background:repeating-linear-gradient(90deg,var(--cherry) 0 17px, transparent 17px 34px) center;
+    }
+    main {
+      width:min(91%, 1640px, max(1180px, 174vh));
+      margin:auto; padding:clamp(16px, 3vh, 44px) 0 clamp(26px, 4vh, 64px);
+    }
+    header { text-align:center; margin-bottom:clamp(24px, 4.2vh, 52px) }
+    .mast { display:flex; align-items:center; gap:24px }
+    .mast::before, .mast::after {
+      content:""; flex:1; height:1px; background:#7a22304a;
+    }
+    .logo {
+      font:900 clamp(36px, 5.8vh, 64px)/1 'Fraunces', serif;
+      font-variation-settings:'opsz' 144, 'SOFT' 0, 'WONK' 1;
+      letter-spacing:-.023em;
+    }
+    .logo i { display:inline-block; color:var(--orange); font-style:normal; transform:rotate(9deg) }
+    h1 {
+      margin:clamp(18px, 4.3vh, 56px) 0 14px;
+      font:600 clamp(55px, min(7vw, 10vh), 102px)/1 'Fraunces', serif;
+      letter-spacing:-.04em; word-spacing:.08em;
+    }
+    h1 em { position:relative; font-weight:500 }
+    .swoop {
+      position:absolute; width:100%; height:auto; left:4%; bottom:.03em;
+      fill:none; stroke:var(--orange); stroke-width:3; stroke-linecap:round;
+    }
+    p { margin:0; text-wrap:pretty; color:#523635 }
+    .editions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,2.5vw,50px) }
+    a {
+      color:var(--tone); text-decoration:none; display:flex;
+      flex-direction:column; align-items:flex-start; border-radius:6px;
+    }
+    a:focus-visible { outline:3px solid; outline-offset:7px }
+    .cherry { --tone:#7a2230; --a:#e8643a; --b:#dccfe8; --c:#fff9ee }
+    .soda { --tone:#2442ac; --a:#bde0f4; --b:#c3b1f0; --c:#fffef6 }
+    .studio { --tone:#412719; --a:#c99438; --b:#e9ce91; --c:#fff6e1 }
+    img {
+      display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover;
+      border-radius:9px; outline:1px solid #46210e25; outline-offset:-1px;
+      box-shadow:0 6px 14px -8px #40231344;
+    }
+    .title { width:100%; display:flex; align-items:center; gap:6px; justify-content:space-between; margin:clamp(15px, 2.4vh, 24px) 0 8px }
+    h2 {
+      font:700 clamp(24px, 2.55vw, 46px)/1.15 'Fraunces',serif;
+      letter-spacing:-.05em; margin:0; white-space:nowrap;
+    }
+    .soda h2 { font-family:'Bricolage Grotesque', sans-serif; font-weight:800 }
+    .studio h2 { font-family:'Bodoni Moda',serif; font-weight:600; letter-spacing:-.06em }
+    .palette { display:flex; gap:4px }
+    .palette i {
+      display:block; width:clamp(13px,1.4vw,25px); aspect-ratio:1;
+      border-radius:50%; background:var(--tone);
+      border:1px solid #29131524; position:relative;
+    }
+    .palette i::before {
+      content:""; position:absolute; inset:38%; background:var(--paper);
+      border-radius:50%; box-shadow:0 0 0 .5px #29131535;
+    }
+    .palette i:nth-child(2) { background:var(--a) }
+    .palette i:nth-child(3) { background:var(--b) }
+    .palette i:nth-child(4) { background:var(--c) }
+    a p { max-width:39ch; font-size:clamp(15px,1.1vw,18px); margin-bottom:1em }
+    .cta {
+      margin-top:auto; display:flex; align-items:center; gap:10px;
+      border-bottom:1px solid; padding-bottom:4px; font-size:15px; font-weight:700;
+    }
+    .cta::after { content:""; width:1.2em; height:.7em; background:currentColor;
+      clip-path:polygon(0 44%,82% 44%,59% 5%,70% 5%,100% 50%,70% 95%,59% 95%,82% 56%,0 56%); }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      img, .cta::after { transition:transform .22s ease,box-shadow .22s ease }
+      a:hover img { transform:translateY(-5px); box-shadow:0 13px 22px -12px #40231360 }
+      a:hover .cta::after { transform:translateX(4px) }
+    }
+    @media (min-width:901px) and (max-height:740px) {
+      main { padding-block:16px 22px }
+      header { margin-bottom:22px }
+      h1 { margin:14px 0 10px; font-size:54px }
+    }
+    @media (max-width:900px) {
+      main { width:min(88%, 550px); padding-block:26px 48px }
+      .editions { grid-template-columns:1fr; gap:40px }
+      .title { margin:18px 0 7px }
+      h2 { font-size:clamp(26px,7.75vw,38px) }
+      .palette i { width:clamp(15px,4.5vw,24px) }
+      a p { max-width:none; margin-bottom:12px }
+      header p { font-size:15px; text-wrap:balance }
+      .logo { font-size:42px }
+      h1 { font-size:clamp(46px,13vw,72px); margin-top:28px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mast"><span class="logo" aria-label="Oddly">odd<i>l</i>y</span></div>
+      <h1>Pick a <em>look.<svg class="swoop" viewBox="0 0 160 14" aria-hidden="true"><path d="M3 11Q69 -2 157 7M51 11Q93 5 135 10"/></svg></em></h1>
+      <p>One shop, three styles. Open any preview to try it out.</p>
+    </header>
+    <div class="editions">
+      <a class="cherry" href="index.html?look=cherry">
+        <img src="media/look-cherry.webp" width="1440" height="960" alt="Cherry Club homepage preview">
+        <div class="title">
+          <h2>Cherry Club</h2>
+          <span class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p>Tilted charms, cherry red and a pop of tangerine. Curvy Fraunces lettering ties it all together.</p>
+        <span class="cta">Try Cherry Club</span>
+      </a>
+      <a class="soda" href="index.html?look=soda">
+        <img src="media/look-soda.webp" width="1440" height="960" alt="Soda Pop homepage preview">
+        <div class="title">
+          <h2>Soda Pop</h2>
+          <span class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p>Sky blue, lilac checks and a pop of orange bring out the bold cobalt letters of Bricolage Grotesque.</p>
+        <span class="cta">Try Soda Pop</span>
+      </a>
+      <a class="studio" href="index.html?look=studio">
+        <img src="media/look-studio.webp" width="1440" height="960" alt="Studio Social homepage preview">
+        <div class="title">
+          <h2>Studio Social</h2>
+          <span class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p>A night of beading with friends, framed by espresso, gold and the fine lines of Bodoni Moda.</p>
+        <span class="cta">Try Studio Social</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

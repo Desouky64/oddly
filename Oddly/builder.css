@@ -1,0 +1,223 @@
+/* Standalone studio. Uses the current shop’s type and color variables. */
+.builder {
+  --rule: color-mix(in srgb, var(--cherry) 22%, transparent);
+  --wash: color-mix(in srgb, var(--cherry) 4%, var(--cream));
+  --subtle: color-mix(in srgb, var(--cherry) 70%, var(--cream));
+  --check: color-mix(in srgb, var(--sky) 78%, #fff);
+  width: min(1140px, 91vw);
+  margin: 0 auto;
+  padding: clamp(22px,3.2vw,42px) 0 58px;
+  font: 500 14px/1.4 'DM Sans', sans-serif;
+  color:var(--cherry);
+}
+.builder *, .builder *::before, .builder *::after {box-sizing:border-box}
+.builder [hidden] {display:none!important}
+.builder button {
+  display:inline-flex; align-items:center; justify-content:center;
+  border:0; margin:0; padding:0; gap:6px; text-align:center;
+  background:none; color:inherit; font:inherit; font-weight:650;
+  cursor:pointer; border-radius:0; user-select:none; -webkit-touch-callout:none;
+  text-transform:none; letter-spacing:0; touch-action:manipulation;
+  transition:background-color .15s, color .15s;
+}
+.builder button:disabled {opacity:.46; cursor:default}
+.builder button:focus-visible, .bb-hit:focus-visible {outline:2px solid var(--accent); outline-offset:1px}
+.bb-icon {display:block; width:18px; height:18px; flex:none; pointer-events:none}
+.bb-reader {position:absolute; overflow:hidden; width:1px; height:1px; clip-path:inset(50%)}
+.bb-top {display:flex; align-items:center; justify-content:space-between; margin:0 0 23px; gap:12px}
+.builder .bb-top h1 {font:750 clamp(36px,4.3vw,58px)/1 var(--heading); letter-spacing:-.054em; color:inherit; margin:0}
+.bb-top h1 span {color:var(--accent)}
+.bb-keep, .bb-history, .bb-selected, .bb-clasps, .bb-strands, .bb-clasps>div, .bb-strands>div,
+.bb-purchase, .bb-filters {display:flex; align-items:center}
+.bb-keep {gap:19px}
+.bb-keep button {min-height:38px}
+.bb-layout {
+  display:grid; grid-template-columns: minmax(0,1fr) minmax(446px,1.04fr);
+  grid-template-areas:"board console" "board purchase";
+  column-gap:clamp(26px,4vw,65px); row-gap:18px;
+}
+.bb-board {
+  grid-area:board; position:relative; border-radius:23px; overflow:hidden;
+  padding:clamp(19px,2.6vw,35px);
+  background:repeating-conic-gradient(var(--check) 0% 25%, #f7f6ed 25% 50%) 50% 50%/46px 46px;
+}
+.bb-sheet {
+  background:var(--cream); border-radius:16px; position:relative; height:100%;
+  box-shadow:0 4px 16px #4a362313, inset 0 0 0 1px #75432312;
+  transition:box-shadow .15s;
+}
+.bb-sheet.bb-accept {box-shadow:inset 0 0 0 2px var(--accent)}
+.bb-history {position:absolute; inset:7px 14px auto; z-index:1}
+.bb-history button, .bb-selected button {height:36px; min-width:36px; font-size:12px; border-radius:20px}
+.bb-history button:last-child {margin-left:auto; padding:0 9px}
+.bb-history .bb-icon {width:16px; height:16px}
+.bb-visual {position:absolute; inset:39px 0 65px; user-select:none; -webkit-touch-callout:none}
+.bb-visual.bb-zoom {overflow:hidden; mask-image:linear-gradient(transparent,#000 21px)}
+.bb-charm {display:block; overflow:visible}
+.bb-art {filter:drop-shadow(2px 3px 2.5px #4d251841); pointer-events:none}
+.bb-hit {cursor:grab; touch-action:none; pointer-events:all}
+.bb-placed {animation:bb-place .28s ease-out}
+@keyframes bb-place {
+  0% {opacity:.45; transform:translateY(-8px) scale(.68)}
+  72% {transform:translateY(1px) scale(1.09)}
+  100% {opacity:1; transform:none}
+}
+.bb-hit:hover circle, .bb-hit.bb-over circle {fill:#cc7c3b1a; stroke:var(--accent); stroke-width:1}
+.bb-hint {
+  position:absolute; top:45%; right:62%; width:3.7em; pointer-events:none;
+  font:600 clamp(21px,2.3vw,32px)/1 var(--script); transform:rotate(-10deg);
+  color:var(--cherry); white-space:nowrap;
+}
+.bb-doodle {width:84%; display:block; transform:translate(13%,6%) rotate(10deg); color:var(--accent)}
+.bb-editor {
+  position:absolute; inset:auto 5px 0; height:63px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; font-size:13px; text-align:center;
+}
+.bb-editor small {font-size:12px; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bb-selected {gap:3px}
+.bb-selected b {margin:0 6px}
+.bb-selected button {background:var(--wash)}
+.bb-selected button:last-child {background:var(--cherry); color:var(--cream)}
+.bb-console {grid-area:console; min-width:0}
+.bb-clasps,.bb-strands {height:60px; border-bottom:1px solid var(--rule); gap:14px}
+.bb-clasps {height:52px; padding-bottom:8px}
+.builder .bb-console h2 {
+  font:650 20px/1.1 var(--heading); letter-spacing:-.035em;
+  color:inherit; flex:0 0 72px; margin:0;
+}
+.bb-clasps>div,.bb-strands>div {gap:6px; flex:auto}
+.bb-clasps button, .bb-strands button {
+  min-height:35px; border-radius:30px; border:1px solid var(--rule);
+  font-size:13px; line-height:1;
+}
+.bb-clasps button {flex:1 1 0; gap:5px}
+.bb-strands button {width:35px}
+.bb-strands button[data-act=drop] {border-color:transparent}
+.bb-strands button.bb-over, .bb-strands button[aria-pressed=true] {background:var(--cherry); color:var(--cream)}
+.bb-clasps button[aria-pressed=true] {background:var(--wash); border-color:currentColor; box-shadow:inset 0 0 0 .35px}
+.bb-strands small {margin-left:auto; font-weight:600; font-size:12px; white-space:nowrap}
+.bb-metal {width:16px; height:16px; display:block; border-radius:50%; border:1px solid #60360e30; box-shadow:inset 0 -2px 2px #682c151f}
+.bb-gold {background:linear-gradient(125deg,#9b621d,#ffd875 26%,#fff9d3 41%,#d29741 56%,#9f5c1a 72%,#ffdd93)}
+.bb-silver {background:linear-gradient(125deg,#777876,#e1e1e1 26%,white 40%,#bdbcbc 55%,#747474 69%,#efefef)}
+.bb-pink {background:linear-gradient(125deg,#ca696e,#ffc4d3 27%,#fff2ee 43%,#e88b98 58%,#c65074 72%,#fbc3c1)}
+.bb-blue {background:linear-gradient(125deg,#647eaf,#c5e8fb 25%,#f2ffff 42%,#80b6dd 60%,#5287b3 74%,#dbe8ff)}
+.bb-modes {display:flex; gap:23px; margin:10px 0 9px}
+.bb-modes button {
+  padding:8px 0; position:relative; font:650 24px/1.1 var(--heading);
+  letter-spacing:-.035em; color:var(--subtle);
+}
+.bb-modes button[aria-pressed=true] {color:var(--cherry)}
+.bb-modes button[aria-pressed=true]::after {
+  content:""; position:absolute; inset:auto -1px 0; height:4px;
+  background:var(--accent); border-radius:60% 45% 30% 80%; transform:rotate(-2deg);
+}
+.bb-filters {min-height:34px; gap:2px; margin-bottom:9px; font-size:13px}
+.bb-filters button {padding:7px 12px; border-radius:24px}
+.bb-filters button[aria-pressed=true] {background:var(--lilac); color:var(--ink)}
+.bb-tray {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px;
+  height:clamp(232px,32vh,324px); overflow:auto; align-content:start;
+  padding:3px 6px 3px 2px; margin-right:-6px; scrollbar-width:thin;
+  scrollbar-color:var(--subtle) transparent;
+}
+.bb-tray button[data-bead] {
+  min-width:0; min-height:90px; flex-direction:column; border-radius:13px;
+  padding:4px; gap:3px; cursor:grab; user-select:none;
+}
+.bb-tray button[data-bead]:disabled {cursor:default}
+.bb-tray button[data-bead].bb-moving {opacity:.45}
+.bb-gem {width:42px; height:42px; filter:drop-shadow(1px 2px 1.4px #7043242d); overflow:visible; pointer-events:none; transition:transform .18s}
+.bb-ghost {pointer-events:none; position:fixed; inset:0 auto auto 0; z-index:9999}
+.bb-ghost .bb-gem {width:50px; height:50px}
+.bb-tray b,.bb-tray small {display:block; font-size:12px; line-height:1.35; font-weight:650; white-space:nowrap}
+.bb-tray small {font-weight:500; font-size:11px; color:var(--subtle)}
+.bb-tray.bb-special, .bb-tray.bb-ready {display:flex; flex-direction:column; gap:3px}
+.bb-tray.bb-special button[data-bead] {text-align:left; min-height:59px; flex-flow:row; justify-content:start; gap:9px}
+.bb-special p {font-size:13px; margin:5px 0 8px}
+.bb-special button[data-bead] span:not(.bb-note) {min-width:78px}
+.bb-note {font-size:13px; line-height:1.25; flex:1; font-weight:500}
+.builder .bb-preset h3 {font:650 16px/1.2 var(--heading); margin:7px 0 3px; color:inherit}
+.bb-preset button {width:100%; min-height:45px; justify-content:flex-start; padding:4px 8px; border-radius:10px}
+.bb-preset span {display:flex; gap:0}
+.bb-preset b {margin-left:auto}
+.bb-preset .bb-gem {width:33px; height:33px}
+.bb-purchase {grid-area:purchase; padding:16px 0 0; gap:15px; border-top:1px solid var(--rule); justify-content:space-between}
+.bb-purchase span {display:block; font:700 25px/1.2 var(--heading); letter-spacing:-.035em}
+.bb-purchase small {font-size:12px}
+.bb-purchase button {height:51px; flex:0 0 57%; background:var(--cherry); color:var(--cream); font-size:16px; border-radius:35px; gap:10px}
+.builder .bb-purchase button:disabled {opacity:1; background:var(--lilac); color:var(--cherry)}
+@media (hover:hover){
+  .bb-tray button:not(:disabled):hover, .bb-strands button:not([aria-pressed=true]):hover,
+  .bb-clasps button:hover,.bb-filters button:not([aria-pressed=true]):hover,
+  .bb-history button:not(:disabled):hover {background:var(--wash)}
+  .bb-tray button:not(:disabled):hover .bb-gem {transform:translateY(-2px) rotate(-6deg) scale(1.1)}
+  .bb-purchase button:not(:disabled):hover {background:var(--ink)}
+  .bb-keep button:not(:disabled):hover, .bb-selected button:not(:disabled):hover {color:var(--accent)}
+}
+@media(max-width:960px) {
+ .builder{width:94vw}
+ .bb-layout{grid-template-columns:minmax(0,1fr) minmax(400px,1.05fr);column-gap:21px}
+ .bb-filters button{padding:7px 9px}
+ .bb-clasps,.bb-strands{gap:5px}
+ .builder .bb-console h2{flex-basis:65px}
+ .bb-clasps button{font-size:12px; gap:3px}
+ .bb-tray b{font-size:11px}
+}
+@media(max-width:780px){
+ .builder {width:min(92vw,530px); padding:19px 0 26px}
+ .bb-top{margin-bottom:14px}
+ .builder .bb-top h1{font-size:clamp(29px,7.7vw,40px)}
+ .bb-keep{gap:12px}
+ .bb-keep button{font-size:12px;gap:4px}
+ .bb-layout{display:flex; flex-direction:column; gap:9px}
+ .bb-board{height:clamp(265px,38svh,356px); padding:13px; border-radius:16px; background-size:33px 33px}
+ .bb-sheet{border-radius:11px}
+ .bb-visual{inset:10px 18% 46px}
+ .bb-visual.bb-zoom{inset:35px 8% 51px}
+ .bb-hint{top:43%;right:64%;font-size:clamp(18px,5.3vw,25px)}
+ .bb-history{inset:3px 6px auto}
+ .bb-history button:last-child{padding-inline:6px}
+ .bb-editor{height:46px; font-size:12px; justify-content:end; padding-bottom:6px}
+ .bb-editor:has(.bb-selected) {padding-bottom:4px}
+ .bb-editor small {font-size:11px}
+ .bb-selected button{min-width:32px;height:31px}
+ .bb-clasps,.bb-strands{height:48px; gap:3px; padding:0}
+ .bb-clasps>div,.bb-strands>div{gap:5px}
+ .builder .bb-console h2{font-size:17px;flex-basis:58px}
+ .bb-clasps button{font-size:12px; min-height:32px}
+ .bb-strands button{width:32px; min-height:32px}
+ .bb-strands small{font-size:11px}
+ .bb-modes{margin:4px 0 6px}
+ .bb-modes button{font-size:21px}
+ .bb-filters{gap:0; justify-content:space-between; min-height:32px; margin-bottom:4px}
+ .bb-filters button{padding:6px 8px; font-size:12px}
+ .bb-tray {height:clamp(172px,26svh,280px); padding-right:3px; margin-right:-3px; gap:3px}
+ .bb-tray button[data-bead] {min-height:80px; gap:1px}
+ .bb-tray b{font-size:11px}
+ .bb-tray small{font-size:10px}
+ .bb-gem{width:37px;height:37px}
+ .bb-purchase {position:sticky;bottom:0;z-index:3; background:var(--cream);padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+ .bb-purchase span {font-size:22px}
+ .bb-purchase button {height:45px;font-size:15px}
+}
+@media(max-width:390px){
+ .bb-metal{width:13px;height:13px}
+ .bb-keep button{flex-direction:column; font-size:10px;gap:2px}
+ .bb-clasps button{font-size:11px}
+ .bb-filters button{padding:6px}
+ .bb-tray {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .bb-strands button{width:29px; min-height:29px}
+ .bb-preset .bb-gem{width:28px;height:28px}
+}
+@media(max-width:350px){
+ .bb-filters button {font-size:11px;padding-inline:4px}
+ .bb-clasps>div,.bb-strands>div{gap:3px}
+ .bb-clasps button{font-size:10px}
+ .bb-strands small{font-size:10px}
+ .builder .bb-console h2 {flex-basis:51px;font-size:15px}
+ .bb-preset .bb-gem{width:25px;height:25px}
+ .bb-note{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .builder *, .bb-ghost *{transition:none!important}
+}
